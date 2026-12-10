@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('show-all')},2500)</script>
 <style>
 /* OS Labs — interactive site styles */
 :root{
@@ -25,9 +25,9 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden;
-  background-image:radial-gradient(1200px 700px at 85% -10%,rgba(124,77,255,.28),transparent 60%),
-  radial-gradient(900px 600px at -10% 40%,rgba(91,47,214,.22),transparent 60%);background-attachment:fixed}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(1200px 700px at 85% -10%,rgba(124,77,255,.28),transparent 60%),radial-gradient(900px 600px at -10% 40%,rgba(91,47,214,.22),transparent 60%)}
 a{color:inherit;text-decoration:none}
 ul{list-style:none}
 img,svg{max-width:100%;display:block}
@@ -40,7 +40,7 @@ main,.footer{position:relative;z-index:1}
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);
   background:linear-gradient(90deg,var(--purple),var(--cyan),var(--pink));z-index:60}
 .cursor{position:fixed;left:0;top:0;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%;pointer-events:none;z-index:2;
-  background:radial-gradient(circle,rgba(124,77,255,.20),transparent 65%);opacity:0;transition:opacity .4s;mix-blend-mode:screen}
+  background:radial-gradient(circle,rgba(124,77,255,.20),transparent 65%);opacity:0;transition:opacity .4s}
 .cursor.on{opacity:1}
 @media (pointer:coarse){.cursor{display:none}}
 
@@ -253,6 +253,29 @@ p{color:var(--muted)}
   .js [data-reveal],.js [data-split] .w>span,.js .big-words .bw{opacity:1;transform:none}
 }
 
+/* HERO WITH PICTURE */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero-grid h1{font-size:clamp(2.5rem,5.2vw,4.9rem)}
+.hero-pic{position:relative;justify-self:center;width:min(100%,470px);margin:0}
+.hero-pic::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 0deg,var(--purple),var(--cyan),var(--pink),var(--purple));filter:blur(22px);opacity:.55;animation:spin 14s linear infinite}
+.hero-pic img{position:relative;z-index:1;width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;
+  box-shadow:0 30px 90px -20px rgba(124,77,255,.8),0 0 0 2px rgba(169,139,255,.45);animation:float 7s ease-in-out infinite}
+.js .hero-pic{opacity:0;transform:scale(.92);transition:opacity 1s var(--ease) .3s,transform 1.2s var(--ease) .3s}
+.js .hero-pic.in{opacity:1;transform:none}
+
+/* FAIL-SAFES: never leave content hidden */
+.show-all [data-reveal],.show-all .hero-pic,.show-all .big-words .bw{opacity:1!important;transform:none!important}
+.show-all [data-split] .w>span{transform:none!important}
+@media (max-width:820px){
+  body::before{background:radial-gradient(700px 500px at 80% 0%,rgba(124,77,255,.3),transparent 60%)}
+  .card,.marquee,.footer,.nav.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .card{background:rgba(22,14,44,.86)}
+  .nav.scrolled{background:rgba(10,6,21,.94)}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-grid h1{font-size:clamp(2.4rem,10vw,3.4rem)}
+  .hero-pic{width:min(84%,360px);margin-top:14px}
+}
+
 </style>
 </head>
 <body>
@@ -263,4 +286,403 @@ p{color:var(--muted)}
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="logo" href="index.html" aria-label="OS Labs home">OS<span>Labs</span></a>
-    <nav class="l
+    <nav class="links" id="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html" class="active" aria-current="page">Portfolio</a><a href="about.html">About</a></nav>
+    <a class="btn btn-primary btn-sm" data-magnetic href="https://wa.me/2348103895850" target="_blank" rel="noopener noreferrer">Let's Talk ↗</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<section class="hero sm"><div class="wrap">
+  <p class="eyebrow" data-reveal>The OS Labs Portfolio</p>
+  <h1 class="wide" data-split>Good ideas deserve a <span class="grad">strong digital presence.</span></h1>
+  <p class="lead" data-reveal style="--d:.25s">Explore the types of digital experiences we create, from professional websites and brand identities to social media optimization and conversion-focused marketing.</p>
+  <div class="actions" data-reveal style="--d:.35s"><a class="btn btn-primary" data-magnetic href="#projects">Explore Projects ↓</a><a class="btn btn-ghost" data-magnetic href="https://wa.me/2348103895850?text=Hello%20OS%20Labs%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">Discuss Your Project</a></div>
+</div></section>
+<section class="section" id="projects" style="padding-top:40px"><div class="wrap">
+  <div class="head" data-reveal><p class="eyebrow">Selected Work</p><h2>Ideas, strategy, and digital execution.</h2>
+  <p class="lead">Every project should solve a business problem. Browse the categories to explore the kind of work OS Labs can deliver.</p></div>
+  <div class="filters" role="group" aria-label="Filter portfolio projects"><button class="fbtn active" type="button" data-filter="all" aria-pressed="true">All Projects</button><button class="fbtn" type="button" data-filter="website" aria-pressed="false">Website Design</button><button class="fbtn" type="button" data-filter="social" aria-pressed="false">Social Media</button><button class="fbtn" type="button" data-filter="marketing" aria-pressed="false">Digital Marketing</button><button class="fbtn" type="button" data-filter="ads" aria-pressed="false">Paid Advertising</button><button class="fbtn" type="button" data-filter="branding" aria-pressed="false">Brand Identity</button></div>
+  <div class="grid g2" id="portfolioGrid"><article class="card project" data-tilt data-category="website" data-reveal>
+  <div class="pvis" role="img" aria-label="Illustrative website design preview"><div class="mw"><div class="mtop"><i></i><i></i><i></i></div><div class="mbody"><div class="mbrand">YOUR BRAND</div><div class="mhead">A better first impression starts here.</div><div class="mcopy">A clean website concept focused on trust, clarity, and customer action.</div><span class="mbtn">GET STARTED ↗</span><div class="mstats"><span></span><span></span><span></span></div></div></div></div>
+  <div class="pinfo"><div class="pmeta"><span>Website Design</span><span>Concept Project</span></div>
+  <h3>Professional Service Website</h3><p>A website concept for a service business that needs to explain its offer clearly and guide potential customers toward an enquiry.</p>
+  <p class="pdet"><strong>Focus:</strong> Clear positioning, service presentation, mobile-friendly layout, and prominent contact actions.</p>
+  <a class="tlink" href="https://wa.me/2348103895850?text=Hello%20OS%20Labs%2C%20I%27m%20interested%20in%20a%20professional%20service%20website." target="_blank" rel="noopener noreferrer">Discuss a similar project <span>↗</span></a></div>
+</article><article class="card project" data-tilt data-category="social" data-reveal>
+  <div class="pvis" role="img" aria-label="Illustrative social media preview"><div class="social-mock"><div class="sh"><i></i>yourbrand</div><div class="sa"><strong>Show up with purpose.</strong><small>Consistent. Credible. Recognisable.</small></div></div></div>
+  <div class="pinfo"><div class="pmeta"><span>Social Media</span><span>Concept Project</span></div>
+  <h3>Social Profile Refresh</h3><p>A social media concept that aligns profile presentation, messaging, and content style so a business looks consistent and credible.</p>
+  <p class="pdet"><strong>Focus:</strong> Profile optimization, brand consistency, content direction, and clear calls to action.</p>
+  <a class="tlink" href="https://wa.me/2348103895850?text=Hello%20OS%20Labs%2C%20I%27m%20interested%20in%20social%20media%20optimization." target="_blank" rel="noopener noreferrer">Discuss a similar project <span>↗</span></a></div>
+</article><article class="card project" data-tilt data-category="marketing" data-reveal>
+  <div class="pvis" role="img" aria-label="Illustrative digital marketing preview"><div class="camp"><small>CAMPAIGN CONCEPT</small><h4>Reach the right audience.</h4><p>Structured campaign planning around clear business objectives.</p><div class="bar" style="--w:85%"></div><div class="bar" style="--w:65%"></div><div class="bar" style="--w:50%"></div></div></div>
+  <div class="pinfo"><div class="pmeta"><span>Digital Marketing</span><span>Concept Project</span></div>
+  <h3>Lead Generation Campaign</h3><p>A campaign concept that connects a clear offer to a defined audience and a simple path to enquiry.</p>
+  <p class="pdet"><strong>Focus:</strong> Audience research, campaign messaging, content planning, and performance review.</p>
+  <a class="tlink" href="https://wa.me/2348103895850?text=Hello%20OS%20Labs%2C%20I%27m%20interested%20in%20digital%20marketing." target="_blank" rel="noopener noreferrer">Discuss a similar project <span>↗</span></a></div>
+</article><article class="card project" data-tilt data-category="ads" data-reveal>
+  <div class="pvis" role="img" aria-label="Illustrative paid advertising preview"><div class="camp"><small>CAMPAIGN CONCEPT</small><h4>Promote your offer.</h4><p>Targeted campaigns with clear objectives and reporting.</p><div class="bar" style="--w:75%"></div><div class="bar" style="--w:55%"></div><div class="bar" style="--w:40%"></div></div></div>
+  <div class="pinfo"><div class="pmeta"><span>Paid Advertising</span><span>Concept Project</span></div>
+  <h3>Targeted Ad Campaign</h3><p>A paid advertising concept designed to promote a specific offer to a relevant audience with measurable goals.</p>
+  <p class="pdet"><strong>Focus:</strong> Campaign setup, audience targeting, creative coordination, and monitoring.</p>
+  <a class="tlink" href="https://wa.me/2348103895850?text=Hello%20OS%20Labs%2C%20I%27m%20interested%20in%20paid%20advertising." target="_blank" rel="noopener noreferrer">Discuss a similar project <span>↗</span></a></div>
+</article><article class="card project" data-tilt data-category="branding" data-reveal>
+  <div class="pvis" role="img" aria-label="Illustrative brand identity preview"><div class="brand-mock"><div class="bsym">B</div><strong>YOUR BRAND</strong><p>Brand identity concept</p><div class="sw"><span></span><span></span><span></span><span></span></div></div></div>
+  <div class="pinfo"><div class="pmeta"><span>Brand Identity</span><span>Concept Project</span></div>
+  <h3>Visual Identity Concept</h3><p>A brand identity concept that helps a business look professional and become easier for customers to recognise.</p>
+  <p class="pdet"><strong>Focus:</strong> Logo direction, colour palette, and consistent visual materials.</p>
+  <a class="tlink" href="https://wa.me/2348103895850?text=Hello%20OS%20Labs%2C%20I%27m%20interested%20in%20brand%20identity%20design." target="_blank" rel="noopener noreferrer">Discuss a similar project <span>↗</span></a></div>
+</article><article class="card project" data-tilt data-category="website" data-reveal>
+  <div class="pvis" role="img" aria-label="Illustrative website design preview"><div class="mw"><div class="mtop"><i></i><i></i><i></i></div><div class="mbody"><div class="mbrand">YOUR STORE</div><div class="mhead">Shop with confidence.</div><div class="mcopy">An online store concept built for clear products and easy checkout.</div><span class="mbtn">SHOP NOW ↗</span><div class="mstats"><span></span><span></span><span></span></div></div></div></div>
+  <div class="pinfo"><div class="pmeta"><span>Website Design</span><span>Concept Project</span></div>
+  <h3>Online Store Website</h3><p>An e-commerce website concept that presents products clearly and makes buying simple on any device.</p>
+  <p class="pdet"><strong>Focus:</strong> Product presentation, mobile-responsive layout, and clear purchase paths.</p>
+  <a class="tlink" href="https://wa.me/2348103895850?text=Hello%20OS%20Labs%2C%20I%27m%20interested%20in%20an%20e-commerce%20website." target="_blank" rel="noopener noreferrer">Discuss a similar project <span>↗</span></a></div>
+</article></div>
+  <p class="note">Projects shown are illustrative concepts that demonstrate the kind of work OS Labs can deliver. They are not client case studies.</p>
+</div></section>
+<section class="cta"><div class="wrap">
+  <div class="cta-box" data-reveal>
+    <p class="eyebrow">Start With a Conversation</p>
+    <h2>Ready to build your digital presence?</h2>
+    <p>Book a free 30-minute consultation to discuss your business and goals. No commitment required.</p>
+    <a class="btn btn-light" data-magnetic href="https://wa.me/2348103895850?text=Hello%20OS%20Labs%2C%20I%27d%20like%20to%20book%20my%20free%2030-minute%20consultation." target="_blank" rel="noopener noreferrer">Book Your Free Consultation ↗</a>
+    <p class="fine">30 minutes. Zero consultation fees. No commitment required.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-main">
+      <div class="f-brand">
+        <a class="logo" href="index.html">OS<span>Labs</span></a>
+        <p>Digital presence, strategy, and growth for businesses that want to be seen and chosen.</p>
+      </div>
+      <div class="f-col"><h4>Pages</h4><a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="about.html">About</a></div>
+      <div class="f-col"><h4>Talk to us</h4><a href="https://wa.me/2348103895850" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="https://wa.me/2348103895850?text=Hello%20OS%20Labs%2C%20I%27d%20like%20to%20book%20my%20free%2030-minute%20consultation." target="_blank" rel="noopener noreferrer">Free consultation ↗</a></div>
+    </div>
+    <div class="f-bot"><span>© 2026 OS Labs. All rights reserved.</span><span>Your Growth Begins Here.</span></div>
+  </div>
+</footer>
+<script>
+/* OS Labs — dependency-free WebGL background: floating crystals + particle dust */
+(function () {
+ try {
+  var canvas = document.getElementById('scene');
+  if (!canvas) return;
+  var gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true });
+  if (!gl) { canvas.style.display = 'none'; return; }
+  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); canvas.style.display = 'none'; });
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- tiny mat4 (column-major) ---------- */
+  var M = {
+    ident: function () { return [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]; },
+    persp: function (fov, a, n, f) {
+      var t = 1 / Math.tan(fov / 2), nf = 1 / (n - f);
+      return [t / a,0,0,0, 0,t,0,0, 0,0,(f + n) * nf,-1, 0,0,2 * f * n * nf,0];
+    },
+    mul: function (a, b) {
+      var o = new Array(16);
+      for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) {
+        o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+      }
+      return o;
+    },
+    trans: function (x, y, z) { var m = M.ident(); m[12] = x; m[13] = y; m[14] = z; return m; },
+    scale: function (s) { var m = M.ident(); m[0] = m[5] = m[10] = s; return m; },
+    rx: function (a) { var c = Math.cos(a), s = Math.sin(a), m = M.ident(); m[5] = c; m[6] = s; m[9] = -s; m[10] = c; return m; },
+    ry: function (a) { var c = Math.cos(a), s = Math.sin(a), m = M.ident(); m[0] = c; m[2] = -s; m[8] = s; m[10] = c; return m; },
+    rz: function (a) { var c = Math.cos(a), s = Math.sin(a), m = M.ident(); m[0] = c; m[1] = s; m[4] = -s; m[5] = c; return m; }
+  };
+
+  /* ---------- geometry ---------- */
+  function norm(v) { var l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+  function flat(tris) { // non-indexed, flat normals
+    var p = [], n = [];
+    tris.forEach(function (t) {
+      var a = t[0], b = t[1], c = t[2];
+      var u = [b[0]-a[0], b[1]-a[1], b[2]-a[2]], v = [c[0]-a[0], c[1]-a[1], c[2]-a[2]];
+      var nn = norm([u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]]);
+      var cx = a[0]+b[0]+c[0], cy = a[1]+b[1]+c[1], cz = a[2]+b[2]+c[2];
+      if (nn[0]*cx + nn[1]*cy + nn[2]*cz < 0) nn = [-nn[0], -nn[1], -nn[2]];
+      [a, b, c].forEach(function (q) { p.push(q[0], q[1], q[2]); n.push(nn[0], nn[1], nn[2]); });
+    });
+    return { p: new Float32Array(p), n: new Float32Array(n), count: p.length / 3 };
+  }
+  function mid(a, b) { return norm([(a[0]+b[0])/2, (a[1]+b[1])/2, (a[2]+b[2])/2]); }
+  function crystal(sub) {
+    var t = (1 + Math.sqrt(5)) / 2;
+    var v = [[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]].map(norm);
+    var f = [[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+    var tris = f.map(function (i) { return [v[i[0]], v[i[1]], v[i[2]]]; });
+    for (var s = 0; s < sub; s++) {
+      var nt = [];
+      tris.forEach(function (T) {
+        var a = T[0], b = T[1], c = T[2], ab = mid(a, b), bc = mid(b, c), ca = mid(c, a);
+        nt.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]);
+      });
+      tris = nt;
+    }
+    // jitter radius per vertex for a faceted, gem-like surface (deterministic)
+    var seen = {};
+    function rad(q) {
+      var k = q.map(function (x) { return x.toFixed(3); }).join();
+      if (!(k in seen)) seen[k] = 0.86 + 0.14 * Math.abs(Math.sin(q[0] * 12.9898 + q[1] * 78.233 + q[2] * 37.719) * 43758.5453 % 1);
+      return seen[k];
+    }
+    tris = tris.map(function (T) { return T.map(function (q) { var r = rad(q); return [q[0]*r, q[1]*r, q[2]*r]; }); });
+    return flat(tris);
+  }
+  function octa() {
+    var v = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+    var f = [[0,2,4],[2,1,4],[1,3,4],[3,0,4],[2,0,5],[1,2,5],[3,1,5],[0,3,5]];
+    return flat(f.map(function (i) { return [v[i[0]], v[i[1]], v[i[2]]]; }));
+  }
+  function cube() {
+    var v = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(function (q) { return [q[0]*.72, q[1]*.72, q[2]*.72]; });
+    var q = [[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[0,3,7,4]], t = [];
+    q.forEach(function (i) { t.push([v[i[0]], v[i[1]], v[i[2]]], [v[i[0]], v[i[2]], v[i[3]]]); });
+    return flat(t);
+  }
+  function torus(R, r, seg, side) { // smooth normals
+    var p = [], n = [];
+    function pt(i, j) {
+      var u = i / seg * Math.PI * 2, w = j / side * Math.PI * 2;
+      var cx = Math.cos(u), cz = Math.sin(u);
+      return { p: [(R + r * Math.cos(w)) * cx, r * Math.sin(w), (R + r * Math.cos(w)) * cz], n: [Math.cos(w) * cx, Math.sin(w), Math.cos(w) * cz] };
+    }
+    for (var i = 0; i < seg; i++) for (var j = 0; j < side; j++) {
+      var a = pt(i, j), b = pt(i + 1, j), c = pt(i + 1, j + 1), d = pt(i, j + 1);
+      [a, b, c, a, c, d].forEach(function (q) { p.push.apply(p, q.p); n.push.apply(n, q.n); });
+    }
+    return { p: new Float32Array(p), n: new Float32Array(n), count: p.length / 3 };
+  }
+
+  /* ---------- shaders ---------- */
+  function compile(type, src) {
+    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; }
+    return s;
+  }
+  function program(vs, fs) {
+    var a = compile(gl.VERTEX_SHADER, vs), b = compile(gl.FRAGMENT_SHADER, fs);
+    if (!a || !b) return null;
+    var p = gl.createProgram(); gl.attachShader(p, a); gl.attachShader(p, b); gl.linkProgram(p);
+    return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
+  }
+  var shape = program(
+    'attribute vec3 aP;attribute vec3 aN;uniform mat4 uM;uniform mat4 uVP;varying vec3 vN;varying vec3 vV;' +
+    'void main(){vec4 w=uM*vec4(aP,1.0);vN=mat3(uM)*aN;vV=vec3(0.0,0.0,7.0)-w.xyz;gl_Position=uVP*w;}',
+    'precision mediump float;varying vec3 vN;varying vec3 vV;uniform vec3 uA;uniform vec3 uB;uniform float uG;' +
+    'void main(){vec3 n=normalize(vN);vec3 v=normalize(vV);' +
+    'float f=pow(1.0-abs(dot(n,v)),2.4);vec3 l=normalize(vec3(.5,.8,.7));float d=max(dot(n,l),0.0);' +
+    'float sp=pow(max(dot(reflect(-l,n),v),0.0),30.0);' +
+    'vec3 c=mix(uA,uB,d*.85+.15);c+=f*vec3(.55,.38,1.0)*1.15;c+=vec3(.2,.9,1.0)*pow(f,3.5)*.55*uG;c+=sp*.9;' +
+    'gl_FragColor=vec4(c,1.0);}'
+  );
+  var dust = program(
+    'attribute vec4 aS;uniform mat4 uVP;uniform float uT;uniform float uS;uniform float uD;varying float vA;' +
+    'void main(){vec3 p=aS.xyz;p.y+=sin(uT*.25+aS.w*6.283)*.35-uS*(.4+aS.w*.8);p.x+=cos(uT*.2+aS.w*9.0)*.25;' +
+    'p.y=mod(p.y+6.0,12.0)-6.0;vA=.25+.75*fract(aS.w*7.31);gl_Position=uVP*vec4(p,1.0);gl_PointSize=(1.0+aS.w*2.6)*uD;}',
+    'precision mediump float;varying float vA;void main(){vec2 c=gl_PointCoord-.5;float r=length(c);if(r>.5)discard;' +
+    'gl_FragColor=vec4(vec3(.72,.62,1.0)*vA,vA)*smoothstep(.5,.1,r);}'
+  );
+  if (!shape || !dust) { canvas.style.display = 'none'; return; }
+
+  function buf(data) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; }
+  function mesh(g) { return { p: buf(g.p), n: buf(g.n), count: g.count }; }
+  var geo = { crystal: mesh(crystal(1)), octa: mesh(octa()), cube: mesh(cube()), torus: mesh(torus(1, .34, 56, 20)), small: mesh(crystal(0)) };
+
+  var pts = window.innerWidth < 700 ? 110 : 220, dArr = new Float32Array(pts * 4);
+  for (var i = 0; i < pts; i++) { dArr[i*4] = (Math.random() - .5) * 14; dArr[i*4+1] = (Math.random() - .5) * 12; dArr[i*4+2] = (Math.random() - .5) * 8 - 1; dArr[i*4+3] = Math.random(); }
+  var dBuf = buf(dArr);
+
+  /* shapes: anchor in fractions of half-width/half-height at depth 0, scroll parallax, colors */
+  var S = [
+    { g: 'crystal', x:  .66, y:  .10, z:  0.0, s: 1.45, sp: .20, par: .35, a: [.16,.07,.46], b: [.52,.30,1.0], spin: [.25,.32] },
+    { g: 'torus',   x:  .93, y: -.62, z: -1.0, s: .72,  sp: .15, par: .55, a: [.10,.05,.34], b: [.44,.24,.92], spin: [.35,.12] },
+    { g: 'octa',    x: -.95, y:  .55, z: -.8,  s: .50,  sp: .30, par: .25, a: [.07,.20,.36], b: [.28,.70,1.0], spin: [.30,.45] },
+    { g: 'cube',    x:  .52, y: -.86, z: -1.6, s: .66,  sp: .25, par: .75, a: [.30,.07,.38], b: [.85,.36,.95], spin: [.22,.28] },
+    { g: 'small',   x: -.92, y: -.80, z: -.4,  s: .30,  sp: .40, par: 1.1, a: [.12,.08,.40], b: [.55,.40,1.0], spin: [.5,.6] },
+    { g: 'octa',    x:  .30, y:  .86, z: -2.2, s: .38,  sp: .35, par: .9,  a: [.10,.08,.38], b: [.48,.34,.98], spin: [.4,.3] }
+  ];
+
+  var w = 1, h = 1, dpr = 1, aspect = 1, mx = 0, my = 0, smx = 0, smy = 0, scrollY = 0, sY = 0, vel = 0, last = 0, t0 = performance.now(), running = true;
+  var FOV = 45 * Math.PI / 180, CAM = 7, HALF_H = Math.tan(FOV / 2) * CAM;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, window.matchMedia('(pointer:coarse)').matches ? 1.25 : 1.75);
+    w = window.innerWidth; h = window.innerHeight; aspect = w / h;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener('resize', resize); resize();
+  window.addEventListener('pointermove', function (e) { mx = e.clientX / w * 2 - 1; my = e.clientY / h * 2 - 1; }, { passive: true });
+  window.addEventListener('scroll', function () { scrollY = window.scrollY; }, { passive: true });
+  scrollY = window.scrollY; sY = scrollY;
+  document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running) { last = 0; requestAnimationFrame(frame); } });
+
+  function bindAttr(p, name, b, size) {
+    var loc = gl.getAttribLocation(p, name);
+    gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+    return loc;
+  }
+
+  function frame(now) {
+    if (!running) return;
+    var t = (now - t0) / 1000;
+    var dt = last ? Math.min((now - last) / 1000, .05) : .016; last = now;
+    smx += (mx - smx) * Math.min(1, dt * 4); smy += (my - smy) * Math.min(1, dt * 4);
+    var prev = sY; sY += (scrollY - sY) * Math.min(1, dt * 6);
+    vel += ((sY - prev) / Math.max(dt, .001) / 1200 - vel) * Math.min(1, dt * 6);
+    var sp = sY / h; // scroll in viewports
+
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    var proj = M.persp(FOV, aspect, .1, 40), view = M.trans(0, 0, -CAM), vp = M.mul(proj, view);
+    var HW = HALF_H * aspect, narrow = aspect < .85, k = narrow ? Math.max(.55, aspect * 1.1) : 1;
+
+    /* dust */
+    gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(dust);
+    gl.uniformMatrix4fv(gl.getUniformLocation(dust, 'uVP'), false, new Float32Array(vp));
+    gl.uniform1f(gl.getUniformLocation(dust, 'uT'), t);
+    gl.uniform1f(gl.getUniformLocation(dust, 'uS'), sp * 2.0);
+    gl.uniform1f(gl.getUniformLocation(dust, 'uD'), dpr * (narrow ? .8 : 1.2));
+    var dl = bindAttr(dust, 'aS', dBuf, 4);
+    gl.drawArrays(gl.POINTS, 0, pts);
+    gl.disableVertexAttribArray(dl);
+
+    /* shapes */
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+    gl.useProgram(shape);
+    var uM = gl.getUniformLocation(shape, 'uM'), uVP = gl.getUniformLocation(shape, 'uVP'), uA = gl.getUniformLocation(shape, 'uA'), uB = gl.getUniformLocation(shape, 'uB'), uG = gl.getUniformLocation(shape, 'uG');
+    gl.uniformMatrix4fv(uVP, false, new Float32Array(vp));
+    S.forEach(function (o, idx) {
+      var g = geo[o.g];
+      var depthK = 1 + o.z * .08;
+      var px = o.x * HW * (narrow ? .78 : 1) + smx * .55 * (1 + o.par * .5) * depthK;
+      var py = o.y * HALF_H - smy * .4 * (1 + o.par * .5) + sp * o.par * 2.4 + Math.sin(t * o.sp * 2 + idx) * .18;
+      /* keep shapes cycling gracefully down the page */
+      var span = HALF_H * 2.6; py = ((py + HALF_H * 1.3) % span + span) % span - HALF_H * 1.3;
+      var rot = M.mul(M.ry(t * o.spin[0] * (reduce ? 0 : 1) + smx * .6 + vel * 1.4 + idx), M.mul(M.rx(t * o.spin[1] * (reduce ? 0 : 1) + smy * .5 + .4), M.rz(idx * .7)));
+      var m = M.mul(M.trans(px, py, o.z), M.mul(rot, M.scale(o.s * k * (1 + Math.min(Math.abs(vel), 1) * .08))));
+      gl.uniformMatrix4fv(uM, false, new Float32Array(m));
+      gl.uniform3fv(uA, o.a); gl.uniform3fv(uB, o.b); gl.uniform1f(uG, idx % 2 ? 1 : .6);
+      var pl = bindAttr(shape, 'aP', g.p, 3), nl = bindAttr(shape, 'aN', g.n, 3);
+      gl.drawArrays(gl.TRIANGLES, 0, g.count);
+      gl.disableVertexAttribArray(pl); gl.disableVertexAttribArray(nl);
+    });
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  if (reduce) window.addEventListener('resize', function () { requestAnimationFrame(frame); });
+ } catch (err) { var cv = document.getElementById('scene'); if (cv) cv.style.display = 'none'; }
+})();
+
+</script>
+<script>
+/* OS Labs — interactions (no dependencies) */
+(function () {
+  var doc = document, root = doc.documentElement, body = doc.body;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer:fine)').matches;
+
+  /* nav: scrolled state, progress bar, mobile menu */
+  var nav = doc.getElementById('nav'), bar = doc.getElementById('progress');
+  function onScroll() {
+    var y = window.scrollY, max = doc.documentElement.scrollHeight - window.innerHeight;
+    if (nav) nav.classList.toggle('scrolled', y > 20);
+    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  var btn = doc.getElementById('menuBtn');
+  function setMenu(open) { body.classList.toggle('menu-open', open); if (btn) btn.setAttribute('aria-expanded', String(open)); }
+  if (btn) {
+    btn.addEventListener('click', function () { setMenu(!body.classList.contains('menu-open')); });
+    doc.querySelectorAll('#links a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  }
+
+  /* split headline into animated words */
+  doc.querySelectorAll('[data-split]').forEach(function (el) {
+    var i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = doc.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(doc.createTextNode(' ')); return; }
+            var w = doc.createElement('span'), inner = doc.createElement('span');
+            w.className = 'w'; inner.textContent = part; inner.style.setProperty('--i', i++); w.appendChild(inner); frag.appendChild(w);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    })(el);
+  });
+
+  /* reveal on scroll */
+  var targets = doc.querySelectorAll('[data-reveal],[data-split],.step,.bw,.hero-pic');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); if (e.target.classList.contains('bw')) e.target.classList.add('on'); io.unobserve(e.target); }
+      });
+    }, { threshold: .18, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach(function (t) { io.observe(t); });
+  } else {
+    targets.forEach(function (t) { t.classList.add('in', 'on'); });
+  }
+
+  /* cursor glow */
+  var cur = doc.getElementById('cursor');
+  if (cur && fine && !reduce) {
+    var cx = 0, cy = 0, tx = 0, ty = 0;
+    window.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; cur.classList.add('on'); }, { passive: true });
+    (function loop() { cx += (tx - cx) * .12; cy += (ty - cy) * .12; cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; requestAnimationFrame(loop); })();
+  }
+
+  /* 3D tilt + spotlight on cards */
+  doc.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', (x * 100) + '%'); c.style.setProperty('--my', (y * 100) + '%');
+      if (c.hasAttribute('data-tilt') && fine && !reduce) {
+        c.style.setProperty('--ry', ((x - .5) * 9).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 9).toFixed(2) + 'deg');
+      }
+    });
+    c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+  });
+
+  /* magnetic buttons */
+  if (fine && !reduce) doc.querySelectorAll('[data-magnetic]').forEach(function (b) {
+    b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect();
+      b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .22) + 'px,' + ((e.clientY - r.top - r.height / 2) * .3) + 'px)';
+    });
+    b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+  });
+
+  /* portfolio filters */
+  var fb = doc.querySelectorAll('.fbtn'), cards = doc.querySelectorAll('.project');
+  fb.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter');
+      fb.forEach(function (x) { var on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on)); });
+      cards.forEach(function (c) {
+        var show = f === 'all' || c.getAttribute('data-category') === f;
+        c.hidden = !show;
+        if (show) { c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); }
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
